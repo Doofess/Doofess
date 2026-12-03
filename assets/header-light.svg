@@ -7,7 +7,7 @@
   .open { font-weight: 600; fill: #1f2328; }
 </style>
 <text x="0" y="42" class="name">Rotem Grinhut</text>
-<text x="1" y="72" class="role">Full-stack developer and system designer</text>
+<text x="1" y="72" class="role">Full-stack Developer</text>
 <circle cx="6" cy="97" r="4" fill="#0969da"/>
 <text x="18" y="102" class="meta"><tspan class="open">Currently looking for opportunities</tspan><tspan dx="12">Tel-Aviv, Israel</tspan></text>
 </svg>
