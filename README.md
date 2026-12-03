@@ -3,7 +3,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
-    <img src="assets/header-light.svg" width="846" alt="Rotem Grinhut. Full-stack developer and system designer. Currently looking for opportunities. Israel. Hebrew and English.">
+    <img src="assets/header-light.svg" width="846" alt="Rotem Grinhut, Tel-Aviv, Israel. Full-stack Developer. Currently looking for opportunities. Israel. Hebrew and English.">
   </picture>
 </a>
 </p>
