@@ -2,8 +2,8 @@ name: Update README Stats SVGs
 
 on:
   schedule:
-    - cron: "0 */12 * * *" # Runs every 12 hours
-  workflow_dispatch:       # Allows manual runs from the Actions tab
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -22,7 +22,7 @@ jobs:
           fetch_svg() {
             local url="$1"
             local dest="$2"
-            if curl -fsSL --retry 5 --retry-delay 10 --max-time 30 "$url" -o /tmp/card.svg && grep -qi "<svg" /tmp/card.svg; then
+            if curl -fsSL -A "Mozilla/5.0" --retry 5 --retry-delay 10 --max-time 30 "$url" -o /tmp/card.svg && grep -qi "<svg" /tmp/card.svg; then
               mv /tmp/card.svg "$dest"
               echo "Updated $dest"
             else
@@ -30,15 +30,12 @@ jobs:
             fi
           }
 
-          # Streak Stats
           fetch_svg "https://streak-stats.demolab.com?user=Doofess&background=0D1117&border=3D444D&stroke=3D444D&ring=4493F8&fire=4493F8&currStreakNum=F0F6FC&sideNums=F0F6FC&currStreakLabel=9198A1&sideLabels=9198A1&dates=9198A1&border_radius=6&disable_animations=true" "assets/streak-dark.svg"
           fetch_svg "https://streak-stats.demolab.com?user=Doofess&background=FFFFFF&border=D1D9E0&stroke=D1D9E0&ring=0969DA&fire=0969DA&currStreakNum=1F2328&sideNums=1F2328&currStreakLabel=59636E&sideLabels=59636E&dates=59636E&border_radius=6&disable_animations=true" "assets/streak-light.svg"
 
-          # Top Languages
           fetch_svg "https://github-readme-stats.vercel.app/api/top-langs/?username=Doofess&layout=compact&langs_count=6&card_width=350&bg_color=0D1117&title_color=F0F6FC&text_color=9198A1&border_color=3D444D&border_radius=6&custom_title=Languages%20in%20public%20repos&disable_animations=true" "assets/langs-dark.svg"
           fetch_svg "https://github-readme-stats.vercel.app/api/top-langs/?username=Doofess&layout=compact&langs_count=6&card_width=350&bg_color=FFFFFF&title_color=1F2328&text_color=59636E&border_color=D1D9E0&border_radius=6&custom_title=Languages%20in%20public%20repos&disable_animations=true" "assets/langs-light.svg"
 
-          # Activity Graph
           fetch_svg "https://github-readme-activity-graph.vercel.app/graph?username=Doofess&bg_color=0D1117&color=9198A1&line=4493F8&point=F0F6FC&area=true&area_color=4493F8&title_color=F0F6FC&radius=6&hide_border=true&custom_title=Contributions%2C%20last%2031%20days" "assets/graph-dark.svg"
           fetch_svg "https://github-readme-activity-graph.vercel.app/graph?username=Doofess&bg_color=FFFFFF&color=59636E&line=0969DA&point=1F2328&area=true&area_color=0969DA&title_color=1F2328&radius=6&hide_border=true&custom_title=Contributions%2C%20last%2031%20days" "assets/graph-light.svg"
 
