@@ -8,7 +8,7 @@
 </a>
 </p>
 
-Full-stack developer based in Israel, currently looking for opportunities. 
+Full-stack Developer
 
 <p>
   <a href="https://doofess.github.io/Doofess/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/button-portfolio-light.svg"><img src="assets/button-portfolio-light.svg" height="32" alt="Portfolio"></picture></a>
