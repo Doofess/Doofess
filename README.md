@@ -36,7 +36,7 @@ The map feature - Uses rDNS to record endpoints from a given capture therefore d
 
 <p><a href="https://github.com/Doofess/inwire"><img src="assets/shot-inwire.png" width="846" alt="Inwire: the packet list during a capture, and the decoded layers and raw bytes of the selected frame"></a></p>
 
-Built with Electron, React, TypeScript and Rust. [Repository](https://github.com/Doofess/inwire) · [How it works (PDF)](https://github.com/Doofess/inwire/blob/main/docs/how-inwire-works.pdf)
+[Repository](https://github.com/Doofess/inwire) 
 
 ### GymBro
 
