@@ -64,7 +64,7 @@ My coding-agent setup, kept as code. It holds the skills, subagents and hooks be
 
 Built with Python, PowerShell and TypeScript. [Repository](https://github.com/Doofess/claude-setup)
 
-## How I work with agents
+## My Agentic Workflow
 
 **Plans and passes.** Each feature starts as a short spec and a step-by-step plan in .md files. A main session usually hands the larger steps to subagents and runs the tests itself after each one, because an agent's summary of its own work is not proof that the work is correct.
 
