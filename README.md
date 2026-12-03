@@ -12,20 +12,20 @@
   <a href="https://x.com/Rotemgr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-x-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/button-x-light.svg"><img src="assets/button-x-light.svg" height="32" alt="X"></picture></a>
 </p>
 
-<p align="left">
+<p align="center">
   <a><img src="https://skillicons.dev/icons?i=ts,rust,java,kotlin,electron,tauri,androidstudio,swift,nodejs,docker,vercel,gcp,vitest,postgres&perline=7" /></a>
 </p>
 
 ## Projects
 
-### Inwire [Repository](https://github.com/Doofess/inwire)
+### Inwire [🔗](https://github.com/Doofess/inwire)
 
 This project's main goal is to modernize WireShark. Currently built on the Electron framework but, i'm planning to migrate most of the core mechanics to Rust ( Tauri 2 ) following recent testing i've done with Rust which manages to parse packets in much faster rates. 100+ Dissectors already been included. 
 The map feature - Uses rDNS to record endpoints from a given capture therefore displaying the route and protocol that a specific endpoint has sent the most of. 
 
 <p><a href="https://github.com/Doofess/inwire"><img src="assets/capture-light.png" width="846" alt="Inwire: the packet list during a capture, and the decoded layers and raw bytes of the selected frame"></a></p> 
 
-### GymBro
+### GymBro [🔗](https://github.com/Doofess/gymbro)
 
 Appointment booking system for gyms, Hebrew first and right to left: an Android app for members and staff, a Windows app for staff, one API. Postgres refuses a double booking with an exclusion constraint, and a concurrency test proves it. The source is private; the repository documents the system.
 
@@ -33,7 +33,7 @@ Appointment booking system for gyms, Hebrew first and right to left: an Android 
 
 Built with TypeScript, Kotlin, PostgreSQL, Electron and React. [Architecture and screenshots](https://github.com/Doofess/gymbro)
 
-### Marshell
+### Marshall [🔗](https://github.com/Doofess/marshell)
 
 Windows app for AI coding-agent CLIs from any vendor. It gives Claude Code, Codex and others a session list with live status, approval cards and searchable history, while each agent stays a plain terminal. A Rust core serves the React UI over a local HTTP and WebSocket API.
 
@@ -61,13 +61,6 @@ Built with Python, PowerShell and TypeScript. [Repository](https://github.com/Do
 **Tools per project.** Apart from a small core that every project needs, plugins, MCP servers, language servers and skills are switched on only in the projects that use them, because many of them add to the context on every turn and cost tokens whether they are used or not.
 
 The full write-up, including the two subagents I wrote and why, is on the [portfolio page](https://doofess.github.io/Doofess/#work).
-
-## What I build with
-
-**Interface:** React, TypeScript, Vite, Tailwind CSS<br>
-**Desktop and mobile:** Electron, Tauri 2, Kotlin, Jetpack Compose<br>
-**Services and data:** Rust, Node.js, PostgreSQL, Supabase, SQLite<br>
-**Tooling:** GitHub Actions, Vitest, Playwright, Python, PowerShell
 
 ## Activity
 
