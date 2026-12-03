@@ -29,14 +29,12 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ## Projects
 
-### Inwire
+### Inwire [Repository](https://github.com/Doofess/inwire)
 
 This project's main goal is to modernize WireShark. Currently built on the Electron framework but, i'm planning to migrate most of the core mechanics to Rust ( Tauri 2 ) following recent testing i've done with Rust which manages to parse packets in much faster rates. 100+ Dissectors already been included. 
 The map feature - Uses rDNS to record endpoints from a given capture therefore displaying the route and protocol that a specific endpoint has sent the most of. 
 
-<p><a href="https://github.com/Doofess/inwire"><img src="assets/shot-inwire.png" width="846" alt="Inwire: the packet list during a capture, and the decoded layers and raw bytes of the selected frame"></a></p>
-
-[Repository](https://github.com/Doofess/inwire) 
+<p><a href="https://github.com/Doofess/inwire"><img src="assets/shot-inwire.png" width="846" alt="Inwire: the packet list during a capture, and the decoded layers and raw bytes of the selected frame"></a></p> 
 
 ### GymBro
 
