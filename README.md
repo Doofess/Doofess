@@ -87,23 +87,23 @@ The full write-up, including the two subagents I wrote and why, is on the [portf
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Doofess&background=0D1117&border=3D444D&stroke=3D444D&ring=4493F8&fire=4493F8&currStreakNum=F0F6FC&sideNums=F0F6FC&currStreakLabel=9198A1&sideLabels=9198A1&dates=9198A1&border_radius=6&disable_animations=true">
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=Doofess&background=FFFFFF&border=D1D9E0&stroke=D1D9E0&ring=0969DA&fire=0969DA&currStreakNum=1F2328&sideNums=1F2328&currStreakLabel=59636E&sideLabels=59636E&dates=59636E&border_radius=6&disable_animations=true">
-    <img src="https://streak-stats.demolab.com?user=Doofess&background=FFFFFF&border=D1D9E0&stroke=D1D9E0&ring=0969DA&fire=0969DA&currStreakNum=1F2328&sideNums=1F2328&currStreakLabel=59636E&sideLabels=59636E&dates=59636E&border_radius=6&disable_animations=true" width="53.5%" alt="Total contributions, current streak and longest streak">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/streak-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/streak-light.svg">
+    <img src="./assets/streak-light.svg" width="53.5%" alt="Total contributions, current streak and longest streak">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Doofess&layout=compact&langs_count=6&card_width=350&bg_color=0D1117&title_color=F0F6FC&text_color=9198A1&border_color=3D444D&border_radius=6&custom_title=Languages%20in%20public%20repos&disable_animations=true">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Doofess&layout=compact&langs_count=6&card_width=350&bg_color=FFFFFF&title_color=1F2328&text_color=59636E&border_color=D1D9E0&border_radius=6&custom_title=Languages%20in%20public%20repos&disable_animations=true">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Doofess&layout=compact&langs_count=6&card_width=350&bg_color=FFFFFF&title_color=1F2328&text_color=59636E&border_color=D1D9E0&border_radius=6&custom_title=Languages%20in%20public%20repos&disable_animations=true" width="44.5%" alt="Languages in my public repositories">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/langs-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/langs-light.svg">
+    <img src="./assets/langs-light.svg" width="44.5%" alt="Languages in my public repositories">
   </picture>
 </p>
 
 <p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Doofess&bg_color=0D1117&color=9198A1&line=4493F8&point=F0F6FC&area=true&area_color=4493F8&title_color=F0F6FC&radius=6&hide_border=true&custom_title=Contributions%2C%20last%2031%20days">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Doofess&bg_color=FFFFFF&color=59636E&line=0969DA&point=1F2328&area=true&area_color=0969DA&title_color=1F2328&radius=6&hide_border=true&custom_title=Contributions%2C%20last%2031%20days">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Doofess&bg_color=FFFFFF&color=59636E&line=0969DA&point=1F2328&area=true&area_color=0969DA&title_color=1F2328&radius=6&hide_border=true&custom_title=Contributions%2C%20last%2031%20days" width="100%" alt="Contributions over the last 31 days">
-</picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/graph-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/graph-light.svg">
+    <img src="./assets/graph-light.svg" width="100%" alt="Contributions over the last 31 days">
+  </picture>
 </p>
 
 ## Contact
