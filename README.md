@@ -1,19 +1,15 @@
-<p align="center>
-<a href="https://doofess.github.io/Doofess/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
-    <img src="assets/header-light.svg" width="846" alt="Rotem Grinhut, Tel-Aviv, Israel. Full-stack Developer. Currently looking to make contributions. Israel. Hebrew and English.">
-  </picture>
-</a>
-  
+<p align="center">
+  <a href="https://doofess.github.io/Doofess/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
+      <img src="assets/header-light.svg" width="846" alt="Rotem Grinhut, Tel-Aviv, Israel. Full-stack Developer. Currently looking to make contributions. Israel. Hebrew and English.">
+    </picture>
+  </a>
+  <br>
   <a href="https://doofess.github.io/Doofess/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/button-portfolio-light.svg"><img src="assets/button-portfolio-light.svg" height="32" alt="Portfolio"></picture></a>
   <a href="https://www.linkedin.com/in/rotem-grinhut-979547262/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/button-linkedin-light.svg"><img src="assets/button-linkedin-light.svg" height="32" alt="LinkedIn"></picture></a>
   <a href="https://x.com/Rotemgr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-x-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/button-x-light.svg"><img src="assets/button-x-light.svg" height="32" alt="X"></picture></a>
-</p>
-
-<p align="center">
-  <a><img src="https://skillicons.dev/icons?i=ts,rust,java,kotlin,electron,tauri,androidstudio,swift,nodejs,docker,vercel,gcp,vitest,postgres&perline=7" /></a>
 </p>
 
 ## Projects
