@@ -1,4 +1,4 @@
-<p>
+<p align="center>
 <a href="https://doofess.github.io/Doofess/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
