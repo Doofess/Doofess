@@ -17,7 +17,7 @@
 <br>
 <p  align="center">
  <a href="#/">
-  <img src="https://skillicons.dev/icons?i=ts,rust,java,kotlin,electron,tauri,androidstudio,swift,nodejs,docker,vercel,gcp,vitest,postgres&perline=7" />
+  <img src="https://skillicons.dev/icons?i=ts,rust,java,kotlin,electron,tauri,androidstudio,swift,nodejs,docker,vercel,gcp,vitest,postgres&perline=16" />
  </a>
 </p>
 
