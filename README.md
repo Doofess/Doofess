@@ -10,7 +10,7 @@
 
 <div align="center">
    <a href="https://www.linkedin.com/in/rotem-grinhut-979547262/"><img src="assets/button-linkedin.svg" height="32" alt="LinkedIn"></a>
-   <a href="https://x.com/Rotemgr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-x-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/button-x-light.svg"><img src="assets/button-x-light.svg" height="32" alt="X"></picture></a>
+  <a href="https://x.com/YOUR_HANDLE"><img src="assets/button-x.svg" height="32" alt="X"></a>
   <a href="https://doofess.github.io/Doofess/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/button-portfolio-light.svg"><img src="assets/button-portfolio-light.svg" height="32" alt="Portfolio"></picture></a>
 </div>
 
