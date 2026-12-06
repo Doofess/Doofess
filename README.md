@@ -21,9 +21,9 @@
  </a>
 </p>
 
-### Projects
+<h3 align="center">Projects</h3>
 
-### [Inwire](https://github.com/Doofess/inwire)
+<h2><a href="https://github.com/Doofess/inwire">Inwire</a></h2>
 
 <p>This project's main goal is to modernize WireShark. Currently built on the Electron framework but, i'm planning to migrate most of the core mechanics to Rust ( Tauri 2 ) following recent testing i've done with Rust which manages to parse packets in much faster rates. 100+ Dissectors already been included. </p>
 <p>The map feature - Uses rDNS to record endpoints from a given capture therefore displaying the route and protocol that a specific endpoint has sent the most of. </p> 
