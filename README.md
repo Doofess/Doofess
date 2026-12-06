@@ -1,4 +1,4 @@
-<div align="center">
+<p align="center">
   <a href="https://doofess.github.io/Doofess/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
@@ -6,7 +6,7 @@
       <img src="assets/header-light.svg" width="100%" alt="Rotem Grinhut, Tel-Aviv, Israel. Full-stack Developer. Currently looking to make contributions. Israel. Hebrew and English.">
     </picture>
   </a>
-</div>
+</p>
 
 <div align="center">
   <a href="https://doofess.github.io/Doofess/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/button-portfolio-light.svg"><img src="assets/button-portfolio-light.svg" height="32" alt="Portfolio"></picture></a>
@@ -15,44 +15,46 @@
 </div>
 
 <br>
-
-<p align="center">
-  <a><img src="https://skillicons.dev/icons?i=ts,rust,java,kotlin,electron,tauri,androidstudio,swift,nodejs,docker,vercel,gcp,vitest,postgres&perline=7" /></a>
+<p  align="center">
+ <a href="#/">
+  <img src="https://skillicons.dev/icons?i=ts,rust,java,kotlin,electron,tauri,androidstudio,swift,nodejs,docker,vercel,gcp,vitest,postgres&perline=7" />
+ </a>
 </p>
 
-## Projects
+### Projects
 
-### Inwire [🔗](https://github.com/Doofess/inwire)
+### [Inwire](https://github.com/Doofess/inwire)
 
-This project's main goal is to modernize WireShark. Currently built on the Electron framework but, i'm planning to migrate most of the core mechanics to Rust ( Tauri 2 ) following recent testing i've done with Rust which manages to parse packets in much faster rates. 100+ Dissectors already been included. 
-The map feature - Uses rDNS to record endpoints from a given capture therefore displaying the route and protocol that a specific endpoint has sent the most of. 
+<p>This project's main goal is to modernize WireShark. Currently built on the Electron framework but, i'm planning to migrate most of the core mechanics to Rust ( Tauri 2 ) following recent testing i've done with Rust which manages to parse packets in much faster rates. 100+ Dissectors already been included. </p>
+<p>The map feature - Uses rDNS to record endpoints from a given capture therefore displaying the route and protocol that a specific endpoint has sent the most of. </p> 
 
 <p><a href="https://github.com/Doofess/inwire"><img src="assets/geoip-light.png" width="846" alt="Inwire: the packet list during a capture, and the decoded layers and raw bytes of the selected frame"></a></p> 
 
-### GymBro [🔗](https://github.com/Doofess/gymbro)
+### [GymBro](https://github.com/Doofess/gymbro)
 
-Appointment booking system for gyms, Hebrew first and right to left: an Android app for members and staff, a Windows app for staff, one API. Postgres refuses a double booking with an exclusion constraint, and a concurrency test proves it. The source is private; the repository documents the system.
+<p>Line-of-business platform, built to run a specific workflow in Israeli Gyms.</p>
+<p>This platform's goal is elevate the member experience and Trainer to Trainee relations by giving Trainers the tools to manage their schedule more efficiently therefore increasing the amount of sessions per month by 30%.</p> 
+<p>Members can see their personal trainer's availability, book sessions and log their personal achievements.</p>
+<p>Trainers can publish their availability and set default availabilty, track their trainee's progress and achievements and have clearer communication with them. </p>
+
 
 <p><a href="https://github.com/Doofess/gymbro"><img src="assets/shot-gymbro.png" width="846" alt="GymBro: the staff calendar in the Windows app, in Hebrew, and booking a session in the Android app"></a></p>
 
 Built with TypeScript, Kotlin, PostgreSQL, Electron and React. [Architecture and screenshots](https://github.com/Doofess/gymbro)
 
-### Marshall [🔗](https://github.com/Doofess/marshell)
+### [Marshell](https://github.com/Doofess/marshell)
 
 Windows app for AI coding-agent CLIs from any vendor. It gives Claude Code, Codex and others a session list with live status, approval cards and searchable history, while each agent stays a plain terminal. A Rust core serves the React UI over a local HTTP and WebSocket API.
 
 <p><a href="https://github.com/Doofess/marshell"><img src="assets/shot-marshell.png" width="846" alt="Marshell: an agent's permission request shown as a card with Deny and Allow once, next to the agent's terminal"></a></p>
 
-Built with Tauri 2, Rust, React and TypeScript. [Repository](https://github.com/Doofess/marshell) · [Alpha release](https://github.com/Doofess/marshell/releases/tag/v0.1.0-alpha.1)
+### [Agent-Setup](https://github.com/Doofess/claude-setup)
 
-### claude-setup
 
 My coding-agent setup, kept as code. It holds the skills, subagents and hooks behind the workflow described below, and one installer makes every Windows PC the same.
 
 <p><a href="https://github.com/Doofess/claude-setup"><img src="assets/shot-claude-setup.png" width="846" alt="claude-setup: the coding agent's session view, modified to show the prompt in a card and an agent run summed up in one line"></a></p>
 <p><a href="https://github.com/Doofess/claude-setup"><img src="assets/shot-claude-setup-bar.png" width="753" alt="claude-setup: the status bar, with repository, branch, pull request, model, effort and the context meter"></a></p>
-
-Built with Python, PowerShell and TypeScript. [Repository](https://github.com/Doofess/claude-setup)
 
 ## My Agentic Workflow
 
