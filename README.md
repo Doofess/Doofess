@@ -58,6 +58,7 @@
 </p>
 
 <p>Line-of-business product, built to run a specific workflow in Israeli Gyms.</p>
+<p>Kotlin Native Android App, SwiftUI for iOS, Electron for Windows and macOS and Postgresql backend.
 <p>This platform's goal is elevate the member experience and Trainer to Trainee relations by giving Trainers the tools to manage their schedule more efficiently therefore increasing the amount of sessions per month by 30%.</p> 
 <p>Members can see their personal trainer's availability, book sessions and log their personal achievements.</p>
 <p>Trainers can publish their availability and set default availabilty, track their trainee's progress and achievements and have clearer communication with them. </p>
