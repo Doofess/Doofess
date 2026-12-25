@@ -15,10 +15,11 @@ from __future__ import annotations
 import html
 import re
 import shutil
+from pathlib import Path
 
 from PIL import Image
 
-from build import DESIGN, ROOT, SANS, SHOTS, THEMES, TMP, capture, icon_path, optimise
+from build import ASSETS, DESIGN, ROOT, SANS, SHOTS, THEMES, TMP, capture, icon_path, optimise
 
 DOCS = ROOT / "docs"
 IMG = DOCS / "img"
@@ -33,100 +34,121 @@ PHONE_SIZES = "(min-width: 1060px) 324px, calc(33vw - 30px)"
 
 WRITTEN: set[str] = set()  # the files this run put in docs/img; main() removes the others at the end
 
+# A point is (lead, text): the lead is bold, and `backticks` in the text become code. A picture is
+# (file, alt, caption). A file name with {theme} in it names a dark and a light version.
 PROJECTS = [
     dict(
         id="inwire", name="Inwire", logo="inwire-logo.svg",
-        tagline="Desktop packet analyzer for Windows",
+        tagline="A packet analyzer for Windows. The goal: modernize Wireshark's GUI and core mechanics.",
         status="Version 0.5.0, Windows",
         points=[
-            "The app runs without administrator rights: a separate Rust service holds the Npcap capture handle and streams frames to it over a named pipe.",
-            "Packet list virtualised by hand, reading older rows back from disk. In replays of a recorded burst on my PC the live view kept up with about 85,000 frames a second.",
-            "Display filters run over the whole capture on disk, including frames that have left memory.",
-            "Decodes about 100 protocols in its own TypeScript dissectors, from Ethernet and TCP to QUIC, HTTP/3, SMB2 and Kerberos, and decrypts TLS 1.2, TLS 1.3 and QUIC from a browser's SSLKEYLOGFILE.",
-            "74 decision records explain the design, each with what it cost.",
+            ("Names the Program", '`inwire.process.name == "powershell.exe"` shows only that program\'s packets.'),
+            ("Catches Up From Disk", "I replayed 2,928,104 frames into the app, faster than the view could follow. Every one arrived."),
+            ("Keeps Up at 85,000 Frames a Second", "a later build, the same traffic, on my PC. It was 65,000 until profiling showed each thread building detail trees nobody opened."),
+            ("Knows Your Filters", "Wireshark's field names and pcap files work here too. 142 dissected layers, from Ethernet to QUIC."),
+            ("No Administrator Rights", "a small Rust service captures. The app that parses untrusted traffic runs as a normal user."),
+            ("Moving to Rust", "the capture service is Rust today. Most of the core is next, on Tauri 2. In my tests, Rust parsed packets at a much faster rate."),
         ],
         stack=["Electron", "React", "TypeScript", "Rust", "Npcap"],
-        note=None,
-        links=[("Repository", "https://github.com/Doofess/inwire", True),
-               ("How it works (PDF)", "https://github.com/Doofess/inwire/blob/main/docs/how-inwire-works.pdf", False)],
-        main=("inwire-capture.png", "Inwire during a live capture: packet list, decoded layers and raw bytes", "Live capture"),
-        more=[("inwire-monitoring.png", "Inwire's monitoring view", "Monitoring")],
+        note="In development. No public download yet: it builds from source.",
+        links=[("Repository", "https://github.com/Doofess/inwire", True)],
+        main=("capture-{theme}.png", "Inwire's capture view: packet list, decoded layers and raw bytes. Private addresses are blurred.", "The capture view: the packet list, the decoded layers and the raw bytes"),
+        more=[("geoip-light.png", "Inwire's map of a capture, with its locations, protocols and busiest routes",
+               "The Map: Geo-IP places each address, rDNS names it, and each route takes the colour of the protocol it carries most")],
         phones=[],
     ),
     dict(
-        id="gymbro", name="GymBro", logo=None,
-        tagline="Appointment booking system for gyms, Hebrew first and right to left",
-        status="Staging, source private",
+        id="omnichannel-platform", name="omnichannel-platform", logo=None,
+        tagline="Appointment booking for Israeli gyms. Members book their trainer from the phone. Staff run the calendar on Android and Windows.",
+        status="In development, first pilot planned",
         points=[
-            "Members book sessions with their trainer on Android; staff run calendars, packages and the branch from Android or a Windows desktop app. Both clients call one TypeScript API, hosted on Vercel.",
-            "Postgres refuses a double booking with an exclusion constraint, and a concurrency test proves it.",
-            "Permissions are checked in the API and again in Postgres: nine roles and 38 permission grants, enforced by middleware and by row-level security.",
-            "One contract for both clients: Zod schemas validate requests, type the desktop client and produce OpenAPI, which generates the Kotlin models.",
-            "Every screen works in Hebrew and English, right to left, light and dark.",
+            ("No Double-Booked Trainers", "two members tap the same time at the same moment. One gets the session, the other keeps their credit. PostgreSQL makes the call."),
+            ("No Half-Finished Bookings", "the appointment, the session credit and the queued notification commit in one transaction, or none of them do."),
+            ("Self Booking", "trainers publish their free windows. Members book them, and get reminders 24 hours and 2 hours before."),
+            ("Two Layers of Permissions", "eight staff roles, checked in the API. Row-level security on every table backs them up."),
+            ("One Contract, Two Clients", "Zod schemas generate the OpenAPI contract, and the contract generates the Kotlin models."),
+            ("Tested on Every Pull Request", "more than 11,000 automated tests. The database and API tests run on a real PostgreSQL."),
         ],
-        stack=["TypeScript", "Kotlin", "Jetpack Compose", "PostgreSQL", "Electron", "React", "Hono"],
-        note="Runs in staging only: nothing is in production and no real member uses it. The source is private; the repository documents the system. The screenshots use made-up data.",
-        links=[("Architecture and screenshots", "https://github.com/Doofess/gymbro", True)],
-        main=("gymbro-windows-calendar.png", "GymBro's staff calendar in the Windows app, in Hebrew", "Staff calendar on Windows"),
+        stack=["Kotlin", "Jetpack Compose", "Electron", "React", "TypeScript", "Hono", "PostgreSQL"],
+        note="Not in production, and no real member uses it yet. An iOS app in SwiftUI is planned. The screenshots use made-up data.",
+        links=[("Repository", "https://github.com/Doofess/omnichannel-platform", True)],
+        main=("omnichannel-windows-calendar.png", "The staff calendar in the Windows app, in Hebrew", "The staff calendar on Windows, in Hebrew"),
         more=[],
-        phones=[("gymbro-android-calendar.png", "The trainer calendar on Android, dark theme"),
-                ("gymbro-android-booking.png", "Booking a session on Android, in English"),
-                ("gymbro-android-booking-he.png", "Booking a session on Android, in Hebrew")],
-        phones_caption="The app on Android: trainer calendar, and booking in English and Hebrew",
+        phones=[("omnichannel-android-calendar.png", "The trainer calendar on Android, dark theme"),
+                ("omnichannel-android-booking.png", "Booking a session on Android, in English"),
+                ("omnichannel-android-booking-he.png", "Booking a session on Android, in Hebrew")],
+        phones_caption="The Android app: the trainer calendar, and a member booking a session in English and Hebrew",
     ),
     dict(
         id="marshell", name="Marshell", logo="marshell-icon.svg",
-        tagline="Windows app for AI coding-agent CLIs from any vendor",
+        tagline="A Terminal made for running harnesses. Claude Code, Codex CLI and Antigravity each run in a tab, and Marshell tells you which one needs you.",
         status="Alpha, Windows 11",
         points=[
-            "Gives Claude Code, Codex CLI and other vendors' agents a session list with live status, approval cards and searchable history, while each agent stays a plain terminal.",
-            "A Rust core runs an HTTP and WebSocket server on localhost inside the app and owns the terminals, sessions and history; the React UI talks to it through that API.",
-            "Holds an agent's permission request through its hook and shows it as a card to allow or deny.",
-            "Every write to an agent's config is a diff preview with a snapshot and an undo.",
-            "The localhost API follows a written threat model: random port, a 32-byte token per launch, Host and Origin checks.",
+            ("Never Hunt for the One Waiting on You", "every session shows Working, Needs you or Done in the sidebar."),
+            ("Your Agents Can Use It Too", "Marshell has its own CLI, so Claude Code can hand work to Codex CLI. You read the prompt and press Enter."),
+            ("Restart Without Losing Your Place", "your tabs come back after a crash or a reboot. One click resumes the session."),
+            ("Change Settings Without Fear", "when Marshell changes a harness's config, you can see the exact diff first. Each change is backed up and undoable."),
+            ("Almost No Cost", "50 MB passes through the Rust core in 1.63 s, against 1.58 s in raw ConPTY."),
         ],
-        stack=["Tauri 2", "Rust", "React", "TypeScript", "xterm.js", "SQLite"],
+        stack=["Rust", "Tauri 2", "React", "TypeScript", "xterm.js", "SQLite"],
         note=None,
         links=[("Repository", "https://github.com/Doofess/marshell", True),
-               ("Alpha release", "https://github.com/Doofess/marshell/releases/tag/v0.1.0-alpha.1", False)],
-        main=("marshell-approval.png", "Marshell showing an agent's permission request as a card with Deny and Allow once",
-              "An agent's permission request, shown as a card"),
-        more=[("marshell-sessions.jpg", "Marshell with sessions from three different agent CLIs in one list",
-               "Three vendors' agents in one list")],
+               ("Releases", "https://github.com/Doofess/marshell/releases", False)],
+        main=("marshell-main-window-{theme}.png",
+              "Marshell with five Claude Code sessions in the sidebar, four done and one waiting for its subagents, and the file tree with main.rs open in the Side Pane",
+              "Five Claude Code sessions in the sidebar, one at work with its subagents, and the Side Pane on its files"),
+        more=[],
+        phones=[],
+    ),
+    dict(
+        id="better-tui", name="better-tui", logo=None,
+        tagline="A Claude Code plugin that displays more information in the session and gives the whole terminal window better, more intuitive visuals. A long session becomes easier to scan.",
+        status="Windows, Linux and macOS",
+        points=[
+            ("See the Limit Before You Hit It", "meters in the status bar show how full the context is and how much of your plan is used."),
+            ("Find Any Prompt in a Long Session", "each one is a coloured card with the time you sent it."),
+            ("Know What Each Subagent Is Doing", "one row shows its model, effort, current step, time and tokens."),
+            ("Readable on Any Background", "every text colour it picks has 4.5:1 contrast or more, on dark and on light."),
+            ("No Extra Process", "the bar began as a script that cost about 44 ms each run. I moved it inside Claude Code, so nothing is launched to draw it."),
+        ],
+        stack=["TypeScript", "Claude Code's mod API"],
+        note="I use it on Windows. On Linux and macOS its tests pass in CI, and no one has used it in a real terminal there yet.",
+        links=[("Repository", "https://github.com/Doofess/better-tui", True)],
+        main=("better-tui-session-cards-{theme}.png",
+              "A prompt in a card with the time it was sent, a subagent on one row, and the status bar with the model, effort, context meter, plan meter, cost and session time",
+              "A session with better-tui: the prompt card at the top, the status bar at the bottom"),
+        more=[("better-tui-subagents.png",
+               "The status bar with the context meter at 74%, and five subagents, one row each, with the name, model, effort, current step, time and tokens",
+               "Subagents at work in a real session, one live row each")],
         phones=[],
     ),
     dict(
         id="claude-setup", name="claude-setup", logo=None,
-        tagline="My coding-agent setup, kept as code",
-        status="Windows",
+        tagline="My Claude Code setup for work that is too big for one session. You agree on the plan with a Lead Session. A Roster of specialist agents builds it, checks it and gets it merged.",
+        status="Windows, macOS and Linux",
         points=[
-            "Work runs from .md plan files, with a large model planning, mid-size workers writing the code and a small model handling searches.",
-            "Plugins, MCP servers and skills are switched on per project, since each one costs tokens on every turn.",
-            "A status bar shows how full the context is and how much of the 5-hour and 7-day usage is left.",
-            "A hook written in Python refuses to merge a pull request until its latest commit has been reviewed.",
-            "One installer makes every Windows PC the same: settings, hooks, skills, plugins and terminal colours.",
+            ("Focused Context", "each agent gets one job and loads only what that job needs. Stack traces and failed test runs stay with the agent that made them."),
+            ("The Right Model for Each Job", "a strong model writes the code. A test run goes to a small, cheap one."),
+            ("Mistakes Stopped Early", "builders can't push. The merger can't touch `main`. If an agent's guard can't run, the command is refused."),
+            ("A Memory That Lasts", "the Lead keeps a wiki of decisions, findings and lessons. Tomorrow's session picks up from there."),
+            ("Proven on Itself", "I build this repo with it. Its new installer for Windows, macOS and Linux was 26 tickets, merged 25 hours after they were filed."),
         ],
-        stack=["Python", "PowerShell", "TypeScript"],
-        note=None,
-        links=[("Repository", "https://github.com/Doofess/claude-setup", True)],
-        main=("claude-setup-session-cards.png", "The coding agent's session view, modified to show prompts and agent runs as cards",
-              "Session view"),
+        stack=["Python", "PowerShell"],
+        note="I use it daily on Windows. A full setup also passed on Ubuntu. macOS is proven in CI only.",
+        links=[("Repository", "https://github.com/Doofess/claude-setup", True),
+               ("How I work with it", "#work", False)],
+        main=None,
         more=[],
         phones=[],
-        # the bar is 2880 px wide and was captured at 2x: it is cut in two at 1506, a gap between two of its
-        # elements, and each half is shown at its real size
-        strips=("claude-setup-statusbar.png", 2, [
-            ((0, 1506), "The status bar, left half: repository, branch, pull request, model, effort and the context meter"),
-            ((1506, 2880), "The status bar, right half: the 5-hour and 7-day usage left, the cost and the time"),
-        ], "Status bar, in two halves"),
     ),
 ]
 
 STACK = [
-    ("Interface", "React, TypeScript, Vite, Tailwind CSS"),
-    ("Desktop and mobile", "Electron, Tauri 2, Kotlin, Jetpack Compose"),
-    ("Services and data", "Rust, Node.js, PostgreSQL, Supabase, SQLite"),
-    ("Tooling", "GitHub Actions, Vitest, Playwright, Python, PowerShell"),
+    ("Languages", "TypeScript, Rust, Kotlin, Python, PowerShell"),
+    ("Interface", "React, Vite, Tailwind CSS"),
+    ("Desktop and mobile", "Electron, Tauri 2, Jetpack Compose"),
+    ("Services and data", "Node.js, Hono, PostgreSQL, Supabase, SQLite"),
+    ("Tooling", "GitHub Actions, Docker, Vitest, Playwright"),
 ]
 
 
@@ -134,9 +156,14 @@ def icon(slug: str) -> str:
     return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon_path(slug)}"/></svg>'
 
 
+def source(name: str) -> Path:
+    """A screenshot in design/shots, or one the README shows as it is, in assets."""
+    return SHOTS / name if (SHOTS / name).is_file() else ASSETS / name
+
+
 def resized(name: str, width: int) -> tuple[str, int]:
     """Puts a screenshot in docs/img, made `width` px wide when it is wider. Returns the file's name and width."""
-    src = SHOTS / name
+    src = source(name)
     with Image.open(src) as im:
         if im.width <= width:
             shutil.copyfile(src, IMG / name)
@@ -151,39 +178,40 @@ def resized(name: str, width: int) -> tuple[str, int]:
     return out, width
 
 
-def shot(name: str, alt: str, caption: str | None = None, width: int = FULL, sizes: str = FULL_SIZES,
-         largest: int | None = None) -> str:
-    """A screenshot that links to its largest copy. A 1x screen gets the copy that is `width` px wide.
-    The largest copy is the screenshot itself, or `largest` px wide when that is given."""
+def srcset(name: str, width: int, largest: int | None) -> tuple[str, str, int, str]:
+    """The copies of a screenshot: the one that is `width` px wide, the largest one, the width of the first,
+    and the srcset that offers both."""
     e = html.escape
     one, w = resized(name, width)
     big, bw = resized(name, largest or 10 ** 6)
+    return one, big, w, f"img/{e(one)} {w}w, img/{e(big)} {bw}w" if big != one else f"img/{e(one)} {w}w"
+
+
+def shot(name: str, alt: str, caption: str | None = None, width: int = FULL, sizes: str = FULL_SIZES,
+         largest: int | None = None) -> str:
+    """A screenshot that links to its largest copy. A 1x screen gets the copy that is `width` px wide.
+    The largest copy is the screenshot itself, or `largest` px wide when that is given.
+    With {theme} in the name, the page shows the version that matches the reader's theme. The link goes to
+    the light one."""
+    e = html.escape
+    one, big, w, copies = srcset(name.format(theme="light"), width, largest)
     with Image.open(IMG / one) as im:
         h = im.height
-    srcset = f' srcset="img/{e(one)} {w}w, img/{e(big)} {bw}w" sizes="{sizes}"' if big != one else ""
-    out = (f'<a class="shot" href="img/{e(big)}"><img src="img/{e(one)}"{srcset} width="{w}" height="{h}" '
-           f'loading="lazy" alt="{e(alt)}"></a>')
+    img = (f'<img src="img/{e(one)}" srcset="{copies}" sizes="{sizes}" width="{w}" height="{h}" '
+           f'loading="lazy" alt="{e(alt)}">')
+    if "{theme}" in name:
+        dark = srcset(name.format(theme="dark"), width, largest)[3]
+        img = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{dark}" sizes="{sizes}">'
+               f'{img}</picture>')
+    out = f'<a class="shot" href="img/{e(big)}">{img}</a>'
     if caption:
         out += f'<p class="caption muted small">{e(caption)}</p>'
     return out
 
 
-def strips(name: str, density: int, parts: list, caption: str) -> str:
-    """A wide, low screenshot cut into parts, one under the other. Each part is shown at the size it has on
-    screen (its pixels divided by the capture's density), so its text is not shrunk. All link to the whole."""
-    e = html.escape
-    src = SHOTS / name
-    shutil.copyfile(src, IMG / name)
-    WRITTEN.add(name)
-    out = ""
-    with Image.open(src) as im:
-        for i, ((left, right), alt) in enumerate(parts, 1):
-            part = f"{src.stem}-part{i}{src.suffix}"
-            im.crop((left, 0, right, im.height)).save(IMG / part, optimize=True)
-            WRITTEN.add(part)
-            out += (f'<a class="shot strip" href="img/{e(name)}"><img src="img/{e(part)}" width="{(right - left) // density}" '
-                    f'height="{im.height // density}" loading="lazy" alt="{e(alt)}"></a>')
-    return f'\n      <div class="more">{out}<p class="caption muted small">{e(caption)}</p></div>'
+def point(lead: str, text: str) -> str:
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text))
+    return f"<li><strong>{html.escape(lead)}</strong> – {text}</li>"
 
 
 def project(p: dict) -> str:
@@ -193,24 +221,22 @@ def project(p: dict) -> str:
         shutil.copyfile(SHOTS / p["logo"], IMG / p["logo"])
         WRITTEN.add(p["logo"])
         logo = f'<img src="img/{e(p["logo"])}" alt="" width="30" height="30">'
-    points = "".join(f"<li>{e(x)}</li>" for x in p["points"])
+    points = "".join(point(*x) for x in p["points"])
     note = f'<p class="muted small">{e(p["note"])}</p>' if p["note"] else ""
     links = "".join(
         f'<a class="btn{" primary" if primary else ""}" href="{e(url)}" rel="noopener">{e(label)}</a>'
         for label, url, primary in p["links"]
     )
+    main_shot = f"\n      {shot(*p['main'])}" if p["main"] else ""
     more = "".join(f'\n      <div class="more">{shot(*x)}</div>' for x in p["more"])
     if p["phones"]:
         phones = "".join(shot(name, alt, None, PHONE, PHONE_SIZES, 2 * PHONE) for name, alt in p["phones"])
         more += (f'\n      <div class="more"><div class="phones">{phones}</div>'
                  f'<p class="caption muted small">{e(p["phones_caption"])}</p></div>')
-    if p.get("strips"):
-        more += strips(*p["strips"])
     return f'''
     <article class="project" id="{p["id"]}" aria-labelledby="{p["id"]}-h">
       <div class="title-row">{logo}<h3 id="{p["id"]}-h">{e(p["name"])}</h3><span class="status muted small">{e(p["status"])}</span></div>
-      <p class="tagline">{e(p["tagline"])}</p>
-      {shot(*p["main"])}
+      <p class="tagline">{e(p["tagline"])}</p>{main_shot}
       <div class="project-text">
         <ul class="points">{points}</ul>
         <div class="facts">
@@ -240,7 +266,7 @@ h1 {{ font-size: 104px; line-height: 1.05; letter-spacing: -3px; font-weight: 60
 p {{ font-size: 40px; color: {t["muted"]}; margin: 22px 0 0; }}
 .open {{ font-size: 30px; font-weight: 600; color: {t["fg"]}; margin-top: 56px; display: flex; align-items: center; gap: 18px; }}
 .open::before {{ content: ""; width: 16px; height: 16px; border-radius: 50%; background: {t["accent"]}; }}
-</style><h1>Rotem Grinhut</h1><p>Full-stack developer and system designer</p>
+</style><h1>Rotem Grinhut</h1><p>Full-stack Developer</p>
 <p class="open">Currently looking for opportunities</p>''',
         encoding="utf-8",
     )

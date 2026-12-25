@@ -130,8 +130,8 @@ README_SHOTS = [
     ("shot-inwire.png", 1, WIDTH, 420, [
         ("inwire-capture.png", (341, 559, 1187, 979), 0, 0, 846, 420, 8)]),
     ("shot-omnichannel-platform.png", 2, WIDTH, 556, [
-        ("gymbro-windows-calendar.png", (683, 203, 1843, 1315), 0, 0, 580, 556, 8),
-        ("gymbro-android-booking.png", (0, 0, 1080, 2400), 596, 0, 250, 556, 16)]),
+        ("omnichannel-windows-calendar.png", (683, 203, 1843, 1315), 0, 0, 580, 556, 8),
+        ("omnichannel-android-booking.png", (0, 0, 1080, 2400), 596, 0, 250, 556, 16)]),
     # The rest are whole screenshots, kept at their own size. The README scales them to its width.
     ("shot-marshell-dark.png", 1, 2136, 1384, [
         ("marshell-main-window-dark.png", (0, 0, 2136, 1384), 0, 0, 2136, 1384, 20)]),
