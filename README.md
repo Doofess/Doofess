@@ -88,7 +88,7 @@ Windows app for AI coding-agent CLIs from any vendor. It gives Claude Code, Code
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/claude-setup-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="assets/claude-setup-light.svg">
-      <img src="assets/gymbro-light.svg" height="40" alt="Agentic Setup">
+      <img src="assets/gymbro-light.svg" height="40" alt="claude-setup">
     </picture>
   </a>
 </p>
