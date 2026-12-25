@@ -124,21 +124,25 @@ def button(t: dict, label: str, tw: int, icon: str | None, filled: bool) -> str:
 # w x h at (x, y). Sizes are in README pixels and the PNG has `scale` times as many.
 #
 # At scale 1 a box is the size of its panel, so the screenshot's own pixels reach a 1x screen untouched. The
-# GymBro and status bar captures were taken at a higher density, so those images are scale 2: one to one on a
+# omnichannel-platform captures were taken at a higher density, so that image is scale 2: one to one on a
 # 2x screen and an even halving on a 1x screen.
 README_SHOTS = [
     ("shot-inwire.png", 1, WIDTH, 420, [
         ("inwire-capture.png", (341, 559, 1187, 979), 0, 0, 846, 420, 8)]),
-    ("shot-gymbro.png", 2, WIDTH, 556, [
+    ("shot-omnichannel-platform.png", 2, WIDTH, 556, [
         ("gymbro-windows-calendar.png", (683, 203, 1843, 1315), 0, 0, 580, 556, 8),
         ("gymbro-android-booking.png", (0, 0, 1080, 2400), 596, 0, 250, 556, 16)]),
-    ("shot-marshell.png", 1, WIDTH, 440, [
-        ("marshell-approval.png", (0, 0, 846, 440), 0, 0, 846, 440, 8)]),
-    ("shot-claude-setup.png", 1, WIDTH, 390, [
-        ("claude-setup-session-cards.png", (0, 0, 846, 390), 0, 0, 846, 390, 8)]),
-    # 1506 is in the gap after the context meter, so the bar ends between two elements
-    ("shot-claude-setup-bar.png", 2, 753, 47, [
-        ("claude-setup-statusbar.png", (0, 0, 1506, 94), 0, 0, 753, 47, 6)]),
+    # The rest are whole screenshots, kept at their own size. The README scales them to its width.
+    ("shot-marshell-dark.png", 1, 2136, 1384, [
+        ("marshell-main-window-dark.png", (0, 0, 2136, 1384), 0, 0, 2136, 1384, 20)]),
+    ("shot-marshell-light.png", 1, 2133, 1385, [
+        ("marshell-main-window-light.png", (0, 0, 2133, 1385), 0, 0, 2133, 1385, 20)]),
+    ("shot-better-tui-dark.png", 1, 1263, 411, [
+        ("better-tui-session-cards-dark.png", (0, 0, 1263, 411), 0, 0, 1263, 411, 12)]),
+    ("shot-better-tui-light.png", 1, 1263, 411, [
+        ("better-tui-session-cards-light.png", (0, 0, 1263, 411), 0, 0, 1263, 411, 12)]),
+    ("shot-better-tui-subagents.png", 1, 1026, 221, [
+        ("better-tui-subagents.png", (0, 0, 1026, 221), 0, 0, 1026, 221, 10)]),
 ]
 
 EDGE = (128, 136, 148, 115)  # a hairline that shows on a light page and on a dark one
