@@ -41,9 +41,9 @@
 
 <p>This project's main goal is to modernize WireShark. Currently built on the Electron framework but, i'm planning to migrate most of the core mechanics to Rust ( Tauri 2 ) following recent testing i've done with Rust which manages to dissect packets in much faster rates. 100+ Dissectors already been included. </p>
 
-<p align="center"><a href="https://github.com/Doofess/inwire"><img src="assets/geoip-light.png" width="846" alt="Inwire: the packet list during a capture, and the decoded layers and raw bytes of the selected frame"></a></p>
+<p align="center"><a href="https://github.com/Doofess/inwire"><img src="assets/geoip-light.png" width="846" alt="Inwire: the map of a capture, with its locations, protocols and busiest routes"></a></p>
 
-<p>The map feature - Uses rDNS to record endpoints from a given capture therefore displaying the route and protocol that a specific endpoint has sent the most of. </p> 
+<p>The map feature - Uses Geo-IP to place the endpoints from a given capture and rDNS to name them, therefore displaying the busiest routes and the protocol that each route carries the most of. </p> 
 
 ---
 
@@ -58,10 +58,10 @@
 </p>
 
 <p>Line-of-business product, built to run a specific workflow in Israeli Gyms.</p>
-<p>Kotlin Native Android App, SwiftUI for iOS, Electron for Windows and macOS and Postgresql backend.
+<p>Kotlin Native Android App, Electron for Windows and Postgresql backend. A SwiftUI app for iOS is planned.
 <p>This platform's goal is elevate the member experience and Trainer to Trainee relations by giving Trainers the tools to manage their schedule more efficiently therefore increasing the amount of sessions per month by 30%.</p> 
-<p>Members can see their personal trainer's availability, book sessions and log their personal achievements.</p>
-<p>Trainers can publish their availability and set default availabilty, track their trainee's progress and achievements and have clearer communication with them. </p>
+<p>Members can see their personal trainer's availability, book sessions and get reminders 24 hours and 2 hours before each one.</p>
+<p>Trainers can publish their availability and set default availability, book, move and cancel their trainees' sessions and open a prepared WhatsApp reminder to send them. </p>
 
 <p align="center"><a href="https://github.com/Doofess/omnichannel-platform"><img src="assets/shot-gymbro.png" width="846" alt="GymBro: the staff calendar in the Windows app, in Hebrew, and booking a session in the Android app"></a></p>
 
@@ -93,16 +93,16 @@ Windows app for AI coding-agent CLIs from any vendor. It gives Claude Code, Code
   </a>
 </p>
 
-My coding-agent setup, kept as code. It holds the skills, subagents and hooks behind the workflow described below, and one installer makes every Windows PC the same.
+My coding-agent setup, kept as code. It holds the skills, subagents and hooks behind the workflow described below, and one installer sets up a PC on Windows, macOS, Ubuntu or Debian. By choice it also adds [better-tui](https://github.com/Doofess/better-tui), my Claude Code plugin for the session cards and status bar shown here.
 
-<p align="center"><a href="https://github.com/Doofess/claude-setup"><img src="assets/shot-claude-setup.png" width="846" alt="claude-setup: the coding agent's session view, modified to show the prompt in a card and an agent run summed up in one line"></a></p>
-<p align="center"><a href="https://github.com/Doofess/claude-setup"><img src="assets/shot-claude-setup-bar.png" width="753" alt="claude-setup: the status bar, with repository, branch, pull request, model, effort and the context meter"></a></p>
+<p align="center"><a href="https://github.com/Doofess/better-tui"><img src="assets/shot-claude-setup.png" width="846" alt="better-tui: the coding agent's session view, modified to show the prompt in a card and an agent run summed up in one line"></a></p>
+<p align="center"><a href="https://github.com/Doofess/better-tui"><img src="assets/shot-claude-setup-bar.png" width="753" alt="better-tui: the status bar, with repository, branch, pull request, model, effort and the context meter"></a></p>
 
 ---
 
 ### My Agentic Workflow
 
-**Plans and passes.** Each feature starts as a short spec and a step-by-step plan in .md files. A main session usually hands the larger steps to subagents and runs the tests itself after each one, because an agent's summary of its own work is not proof that the work is correct.
+**Plans and passes.** Each larger feature starts as a spec, which is then split into tickets in GitHub Issues. A lead session hands the building to a roster of specialist agents, and separate agents merge the finished branches and run the tests, because an agent's summary of its own work is not proof that the work is correct.
 
 **Review before merge.** A pull request is merged only after a code review of its latest commit, with every finding checked against the code. I wrote a skill and a hook for this, and the hook refuses the merge until that review is recorded.
 
@@ -110,7 +110,7 @@ My coding-agent setup, kept as code. It holds the skills, subagents and hooks be
 
 **Tools per project.** Apart from a small core that every project needs, plugins, MCP servers, language servers and skills are switched on only in the projects that use them, because many of them add to the context on every turn and cost tokens whether they are used or not.
 
-The full write-up, including the two subagents I wrote and why, is on the [portfolio page](https://doofess.github.io/Doofess/#work).
+The full setup, including the roster and how to build one for any project, is in [claude-setup](https://github.com/Doofess/claude-setup).
 
 ## Activity
 
