@@ -49,6 +49,18 @@ A packet analyzer for Windows. The goal: modernize Wireshark's GUI and core mech
 
 Built with Electron, React, TypeScript and Rust.
 
+The capture view, with the packet list, the decoded layers and the raw bytes:
+
+<p align="center">
+  <a href="https://github.com/Doofess/inwire">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/capture-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/capture-light.png">
+      <img src="assets/capture-light.png" width="846" alt="Inwire: the packet list of a capture, with the decoded layers and the raw bytes of one frame. Private addresses are blurred.">
+    </picture>
+  </a>
+</p>
+
 The Map shows where your traffic goes. Geo-IP places each address, rDNS names it, and each route takes the colour of the protocol it carries most:
 
 <p align="center"><a href="https://github.com/Doofess/inwire"><img src="assets/geoip-light.png" width="846" alt="Inwire: the map of a capture, with its locations, protocols and busiest routes"></a></p>

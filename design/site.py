@@ -52,7 +52,7 @@ PROJECTS = [
         stack=["Electron", "React", "TypeScript", "Rust", "Npcap"],
         note="In development. No public download yet: it builds from source.",
         links=[("Repository", "https://github.com/Doofess/inwire", True)],
-        main=("inwire-capture.png", "Inwire's capture view: packet list, decoded layers and raw bytes", "The capture view on sample traffic: the packet list, the decoded layers and the raw bytes"),
+        main=("capture-{theme}.png", "Inwire's capture view: packet list, decoded layers and raw bytes. Private addresses are blurred.", "The capture view: the packet list, the decoded layers and the raw bytes"),
         more=[("geoip-light.png", "Inwire's map of a capture, with its locations, protocols and busiest routes",
                "The Map: Geo-IP places each address, rDNS names it, and each route takes the colour of the protocol it carries most")],
         phones=[],
