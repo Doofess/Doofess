@@ -48,11 +48,11 @@
 ---
 
 <p align="center">
-  <a href="https://github.com/Doofess/gymbro">
+  <a href="https://github.com/Doofess/omnichannel-platform">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/gymbro-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="assets/gymbro-light.svg">
-      <img src="assets/gymbro-light.svg" height="40" alt="GymBro">
+      <img src="assets/gymbro-light.svg" height="40" alt="omnichannel-platform">
     </picture>
   </a>
 </p>
@@ -63,7 +63,7 @@
 <p>Members can see their personal trainer's availability, book sessions and log their personal achievements.</p>
 <p>Trainers can publish their availability and set default availabilty, track their trainee's progress and achievements and have clearer communication with them. </p>
 
-<p align="center"><a href="https://github.com/Doofess/gymbro"><img src="assets/shot-gymbro.png" width="846" alt="GymBro: the staff calendar in the Windows app, in Hebrew, and booking a session in the Android app"></a></p>
+<p align="center"><a href="https://github.com/Doofess/omnichannel-platform"><img src="assets/shot-gymbro.png" width="846" alt="GymBro: the staff calendar in the Windows app, in Hebrew, and booking a session in the Android app"></a></p>
 
 ---
 
