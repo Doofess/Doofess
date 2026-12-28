@@ -92,19 +92,19 @@ The staff calendar on Windows, in Hebrew, and a member booking a session on Andr
 ---
 
 <p align="center">
-  <a href="https://github.com/Doofess/marshell">
+  <a href="https://github.com/Doofess/stackade">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/marshell-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="assets/marshell-light.svg">
-      <img src="assets/marshell-light.svg" height="40" alt="Marshell">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/stackade-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/stackade-light.svg">
+      <img src="assets/stackade-light.svg" height="40" alt="StackADE">
     </picture>
   </a>
 </p>
 
-A Terminal made for running harnesses. Claude Code, Codex CLI and Antigravity each run in a tab, and Marshell tells you which one needs you.
+A Terminal made for running harnesses. Claude Code, Codex CLI and Antigravity each run in a tab, and StackADE tells you which one needs you.
 
 - **Never Hunt for the One Waiting on You** – every session shows Working, Needs you or Done in the sidebar.
-- **Your Agents Can Use It Too** – Marshell has its own CLI, so Claude Code can hand work to Codex CLI. You read the prompt and press Enter.
+- **Your Agents Can Use It Too** – StackADE has its own CLI, so Claude Code can hand work to Codex CLI. You read the prompt and press Enter.
 - **Almost No Cost** – 50 MB passes through the Rust core in 1.63 s, against 1.58 s in raw ConPTY.
 
 Built with Rust, Tauri 2, React and TypeScript. In alpha, for Windows 11.
@@ -112,11 +112,11 @@ Built with Rust, Tauri 2, React and TypeScript. In alpha, for Windows 11.
 Five Claude Code sessions in the sidebar, one at work with its subagents, and the Side Pane on its files:
 
 <p align="center">
-  <a href="https://github.com/Doofess/marshell">
+  <a href="https://github.com/Doofess/stackade">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/shot-marshell-dark.png">
       <source media="(prefers-color-scheme: light)" srcset="assets/shot-marshell-light.png">
-      <img src="assets/shot-marshell-light.png" width="846" alt="Marshell with five Claude Code sessions in the sidebar, four done and one waiting for its subagents. The Side Pane shows the file tree with main.rs open.">
+      <img src="assets/shot-marshell-light.png" width="846" alt="StackADE with five Claude Code sessions in the sidebar, four done and one waiting for its subagents. The Side Pane shows the file tree with main.rs open.">
     </picture>
   </a>
 </p>
