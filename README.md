@@ -101,7 +101,7 @@ The staff calendar on Windows, in Hebrew, and a member booking a session on Andr
   </a>
 </p>
 
-A Terminal made for running harnesses. Claude Code, Codex CLI and Antigravity each run in a tab, and StackADE tells you which one needs you.
+An ADE (Agentic Development Environment): a Terminal made for running harnesses. Claude Code, Codex CLI and Antigravity each run in a tab, and StackADE tells you which one needs you.
 
 - **Never Hunt for the One Waiting on You** – every session shows Working, Needs you or Done in the sidebar.
 - **Your Agents Can Use It Too** – StackADE has its own CLI, so Claude Code can hand work to Codex CLI. You read the prompt and press Enter.
